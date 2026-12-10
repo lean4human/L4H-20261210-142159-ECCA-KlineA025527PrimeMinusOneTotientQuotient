@@ -24,6 +24,30 @@
           "value": "在这些指标上，阶乘与最小公倍数之比等于两者的既约剩余系大小之比。"
         }
       },
+      "review": {
+        "boundary_cases": "At j = 1, the zero-based prime index is 0 and m = 1. Then m!, L(m) and both their totients are 1. The positive-index hypothesis excludes j ≤ 0.",
+        "correspondence": {
+          "conclusion": "The factorial-to-LCM quotient equals the corresponding totient quotient in ℚ, with the same numerator and denominator order as in the OEIS formula.",
+          "correspondence": "The independent left-hand definition a(m) is expanded in Target.lean. Nat.totient is applied to the same two natural-number arguments as in the source.",
+          "definitions": "A006093 supplies one less than the indexed prime, A000142 supplies the factorial, A003418 the prefix LCM, and φ is Euler’s totient.",
+          "hypotheses": "Each j is an integer with 1 ≤ j. After the one-based indexing is converted to zero-based indexing, the two let bindings identify p and m.",
+          "reviewer": "site-review-VDUWt1T0WknbAuEmEU-dQqrzOoqLnxZwtsQtto6hIYc",
+          "scope": "The frozen statement covers every prime-minus-one index, including the first. Kline’s OEIS statement is the primary source and the pinned TrureTuring theorem supplies the complete later solution.",
+          "source_statement": "OEIS A025527 revision 82, FORMULA, Kline’s dated June 3, 2017 entry, gives the identity after substitution by A006093."
+        },
+        "dependencies": "The target imports Mathlib for prime enumeration, factorial, prefix LCM, Euler’s totient and rational arithmetic. The separate candidate solution uses the pinned upstream result.",
+        "domains": "The quantified index is in ℤ and the resulting prime, its predecessor, the factorial, the LCM and the totient values are in ℕ. The displayed quotients are in ℚ.",
+        "evidence": {
+          "audit_sha256": "36b57f634ea0f91497c7e9127a87172c97ee5faeacfbcca47ad50eb5e2324e45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e6099604a4b518efdd56893e7289cb8a99d680f7c708684be7d2126a7dba274"
+        },
+        "nonvacuity": "The hypothesis is met by every positive integer j and the prefix LCM of 1 through m is positive. Its Euler totient is also positive, so both denominators are nonzero.",
+        "preparer": "site-publication-9e9e632ee2f34af70f3d03420e6f5b71f1a96c6a",
+        "reviewer": "site-review-VDUWt1T0WknbAuEmEU-dQqrzOoqLnxZwtsQtto6hIYc",
+        "source_sha256": "611519572a71678d807a5fec73f734465ce538e34ec8f4252f185765a216d4cb",
+        "target_digest": "2e18bf9f95a27eb5bdf65962b67556fbc30dc34a4e9ae6da18a96e58cbd1283d"
+      },
       "source": {
         "authors": [
           "Fred Daniel Kline"
@@ -34,7 +58,7 @@
         "revision": "9e9e632ee2f34af70f3d03420e6f5b71f1a96c6a",
         "sha256": "611519572a71678d807a5fec73f734465ce538e34ec8f4252f185765a216d4cb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e18bf9f95a27eb5bdf65962b67556fbc30dc34a4e9ae6da18a96e58cbd1283d"
     }
   }
