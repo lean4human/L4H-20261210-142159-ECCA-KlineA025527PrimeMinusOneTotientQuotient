@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first prime, m = 1 and the prefix consists only of 1, so both the LCM and its totient are 1.",
+      "clause": "prefix-lcm",
+      "conclusion": "The same prefix LCM is the left denominator and is the natural-number argument of the right denominator’s Euler totient.",
+      "definitions": "The prefix LCM includes every integer from 1 through m. Nat.lcmUpto m is that prefix LCM and is evaluated before the cast into the rational field.",
+      "dependencies": "The definition uses Mathlib Nat.lcmUpto. Its positivity and nonzero properties give the relevant denominator facts in the fixed solution.",
+      "hypotheses": "The lower bound m ≥ 1 follows from the selected prime p being at least 2. The source places no additional restriction on the LCM.",
+      "nonvacuity": "The first prime yields an admissible input, and the prefix LCM at every admissible m is positive, so its rational denominator is defined.",
+      "quantifiers": "The definition is stated for every positive integer m. In the proposition it is evaluated at m obtained from each positive prime index j.",
+      "scope_and_credit": "The OEIS NAME and FORMULA entries give this definition. Kline’s dated conjecture uses this LCM through A003418.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 1 the factorial is 1! and the LCM is 1, so the left ratio takes the value 1.",
+      "clause": "factorial-quotient",
+      "conclusion": "The left ratio is the specified sequence term and is asserted equal to the separately formed ratio of two totients.",
+      "definitions": "A025527 independently defines a(m) as m factorial divided by L(m). The Lean left-hand side expands that expression directly.",
+      "dependencies": "The frozen target uses Nat.factorial and Nat.lcmUpto from Mathlib. The cited upstream definition a expands to exactly these terms.",
+      "hypotheses": "The factorial takes a natural argument derived from a prime, and the LCM is positive. Both natural values are embedded into ℚ before division.",
+      "nonvacuity": "The factorial and LCM exist for every admissible m, with a positive denominator. Their definition has no reliance on the desired equality.",
+      "quantifiers": "The definition of a is applied to m = p_j − 1 for every positive integer j. Its use carries no separate existential choice of sequence.",
+      "scope_and_credit": "The A025527 NAME and the Vrabec FORMULA give the factorial quotient definition. Kline conjectures its agreement with a different expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For j = 1 the zero-based index is 0 and the prime is 2. For j ≤ 0 the hypothesis 1 ≤ j is false.",
+      "clause": "positive-prime-index",
+      "conclusion": "The equality is required at m = p_j − 1 for each allowed j, matching the substitution A006093 in the OEIS formula.",
+      "definitions": "Nat.nth Nat.Prime is zero-based, so j.toNat − 1 selects the one-based j-th prime. The next let binding uses its predecessor.",
+      "dependencies": "Mathlib provides Nat.nth and Nat.Prime. The pinned result has the same quantified type and the same two let bindings.",
+      "hypotheses": "Positivity of j precedes the integer-to-natural conversion, making both the conversion and the index subtraction exact on every admitted j.",
+      "nonvacuity": "The domain contains j = 1 and all larger integers, so the premise is satisfied on an unbounded set of indices.",
+      "quantifiers": "The quantifier ranges over ℤ with hypothesis 1 ≤ j. This covers each positive integer index with no finite cutoff.",
+      "scope_and_credit": "The A006093 composition is the scope of Kline’s OEIS formula. The archive’s suggested extension to every natural input is separately recorded.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This recovers the first term 1 of A006093 and the first term 1 of A025527. No shift to a later prime is introduced.",
+      "clause": "first-prime",
+      "conclusion": "The first case gives m = 1 and hence 1/1 = φ(1)/φ(1) = 1, as both L(1) and 1 factorial equal 1.",
+      "definitions": "The positive integer 1 maps to the natural 1, so j.toNat − 1 is zero. The zero-based first prime is 2.",
+      "dependencies": "The indexing uses the ordering behind Mathlib’s Nat.nth Nat.Prime. A006093 supplies the one-based sequence in the OEIS source.",
+      "hypotheses": "The assumption 1 ≤ j holds for j = 1. The frozen proposition includes that case with the same formula as every other index.",
+      "nonvacuity": "The admitted first instance is explicit and both denominators are 1. Thus the definition and hypothesis are jointly satisfiable.",
+      "quantifiers": "The first prime is part of the quantified claim. It is the instance j = 1 of the universal positive integer range.",
+      "scope_and_credit": "The one-based prime indexing follows the archive’s interpretation of A006093, with A025527 itself offset at 1 in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two denominators remain nonzero at m = 1, where L(1) = φ(L(1)) = 1. Ordinary rational division applies.",
+      "clause": "rational-division",
+      "conclusion": "The equation compares the exact rational values of the left sequence quotient and the right totient quotient, with the displayed order preserved.",
+      "definitions": "Factorial, LCM and both totients are computed on naturals. All four resulting terms are cast into ℚ before division.",
+      "dependencies": "Mathlib supplies ℚ, the casts and division. The fixed solution records Nat.lcmUpto_ne_zero and totient positivity for the denominator checks.",
+      "hypotheses": "L(m) is positive, and φ(L(m)) is positive because its argument is positive. These are consequences of the definitions.",
+      "nonvacuity": "Positive denominators at every admissible m ensure that the division represents the exact quotient throughout the indexed family.",
+      "quantifiers": "Each permitted prime index supplies two ratios in ℚ. The common field governs the full universal equality.",
+      "scope_and_credit": "The frozen rational interpretation records the exact quotient in Kline’s formula on the OEIS sequence. It preserves the specified arithmetic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first admissible m all of m!, L(m), and their totients equal 1. The displayed equality includes that case.",
+      "clause": "totient-equality",
+      "conclusion": "The claim is the positive equality a(m) = φ(m!)/φ(L(m)). The factorial totient is the numerator and the prefix LCM totient is the denominator.",
+      "definitions": "The source identifies φ as Euler’s totient function. The two Nat.totient inputs are the factorial m! and the complete prefix LCM L(m).",
+      "dependencies": "The target requires Mathlib’s factorial, Nat.lcmUpto, Nat.totient and rational arithmetic. The cited upstream result provides the complete positive direction.",
+      "hypotheses": "The only quantified hypothesis is positive prime indexing. The formula uses the independently defined left sequence with rational division.",
+      "nonvacuity": "Admissible indices exist and yield positive denominators. The left sequence and the two right-side totients give separately specified values.",
+      "quantifiers": "The displayed equation is the conclusion of the universal assertion for every integer j ≥ 1 after setting m = p_j − 1.",
+      "scope_and_credit": "Fred Daniel Kline supplied the 2017 conjecture in OEIS A025527. TrureTuring’s fixed result later proves precisely the same full indexed statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e6099604a4b518efdd56893e7289cb8a99d680f7c708684be7d2126a7dba274",
+  "repository": "lean4human/L4H-20261210-142159-ECCA-KlineA025527PrimeMinusOneTotientQuotient",
+  "reviewer_operation": "site-review-VDUWt1T0WknbAuEmEU-dQqrzOoqLnxZwtsQtto6hIYc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Kline entry in OEIS A025527 revision 82, line 187 of the archived HTML, is a single equality using A006093, A000142 and A003418, with Euler’s totient explicitly identified. The NAME, related FORMULA and OFFSET give the definition and starting index. The frozen README and Lean proposition cover the domain, prime enumeration including its first term, the prefix LCM, the independently defined sequence quotient and the entire rational equality. This covers the complete requested range and direction of the dated conjecture.",
+  "source_digest": "611519572a71678d807a5fec73f734465ce538e34ec8f4252f185765a216d4cb",
+  "target_id": "proposition"
+}

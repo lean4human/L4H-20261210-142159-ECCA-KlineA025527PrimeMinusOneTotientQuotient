@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $m\\ge 1$, write $L(m)=\\operatorname{lcm}(1,2,\\ldots,m)$",
+      "id": "prefix-lcm",
+      "lean_fragment": "let m := p - 1\n    (m.factorial : ℚ) / (Nat.lcmUpto m : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and define $a(m)=m!/L(m)$.",
+      "id": "factorial-quotient",
+      "lean_fragment": "(m.factorial : ℚ) / (Nat.lcmUpto m : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $j\\ge 1$, if $p_j$ is the $j$th prime and $m=p_j-1$, then",
+      "id": "positive-prime-index",
+      "lean_fragment": "∀ j : ℤ, 1 ≤ j →\n    let p := Nat.nth Nat.Prime (j.toNat - 1)\n    let m := p - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The prime enumeration begins with $p_1=2$.",
+      "id": "first-prime",
+      "lean_fragment": "let p := Nat.nth Nat.Prime (j.toNat - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both quotients are taken in $\\mathbb{Q}$.",
+      "id": "rational-division",
+      "lean_fragment": "(m.factorial : ℚ) / (Nat.lcmUpto m : ℚ) =\n      (Nat.totient m.factorial : ℚ) / (Nat.totient (Nat.lcmUpto m) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(m)=\\frac{\\varphi(m!)}{\\varphi(L(m))}.$$",
+      "id": "totient-equality",
+      "lean_fragment": "(m.factorial : ℚ) / (Nat.lcmUpto m : ℚ) =\n      (Nat.totient m.factorial : ℚ) / (Nat.totient (Nat.lcmUpto m) : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e9e632ee2f34af70f3d03420e6f5b71f1a96c6a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition formalizes the full sequence identity over the rationals at each positive integer prime index, including the first.",
+      "credit": "Fred Daniel Kline posed the conjecture in the FORMULA contribution of June 3, 2017 in OEIS A025527. TrureTuring supplies the complete later proof in its fixed result declaration.",
+      "motivation": "At prime-minus-one indices the sequence compares a factorial with its prefix least common multiple. Kline asks whether taking Euler’s totient of both terms preserves the ratio.",
+      "statement": "For each integer $m\\ge 1$, write $L(m)=\\operatorname{lcm}(1,2,\\ldots,m)$ and define $a(m)=m!/L(m)$. Let $\\varphi$ be Euler’s totient function. Kline conjectured that for every integer $j\\ge 1$, if $p_j$ is the $j$th prime and $m=p_j-1$, then\n\n$$a(m)=\\frac{\\varphi(m!)}{\\varphi(L(m))}.$$",
+      "title": "Kline’s OEIS A025527 conjecture on totient quotients at prime-minus-one indices"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题把所有正整数编号对应的等式写成有理数等式，其中包括第一个素数对应的指标。",
+      "credit": "Fred Daniel Kline 于 2017 年 6 月 3 日在 OEIS A025527 的 FORMULA 栏提出猜想。TrureTuring 在固定提交中的声明随后给出完整证明。",
+      "motivation": "在素数减一的指标上，Kline 猜想，阶乘和截至该指标的最小公倍数之比，在两者分别取欧拉函数值后保持不变。",
+      "statement": "对每个整数 $m\\ge 1$，令 $L(m)=\\operatorname{lcm}(1,2,\\ldots,m)$，并定义 $a(m)=m!/L(m)$。设 $\\varphi$ 为欧拉函数。Kline 猜想，对每个整数 $j\\ge 1$，若 $p_j$ 为第 $j$ 个素数且 $m=p_j-1$，则\n\n$$a(m)=\\frac{\\varphi(m!)}{\\varphi(L(m))}.$$",
+      "title": "Kline 的 OEIS A025527 猜想（素数减一指标上的欧拉函数商）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142159-ECCA-KlineA025527PrimeMinusOneTotientQuotient",
+  "review_scope": {
+    "boundary_cases": "At j = 1, the zero-based prime index is 0 and m = 1. Then m!, L(m) and both their totients are 1. The positive-index hypothesis excludes j ≤ 0.",
+    "correspondence": {
+      "conclusion": "The factorial-to-LCM quotient equals the corresponding totient quotient in ℚ, with the same numerator and denominator order as in the OEIS formula.",
+      "correspondence": "The independent left-hand definition a(m) is expanded in Target.lean. Nat.totient is applied to the same two natural-number arguments as in the source.",
+      "definitions": "A006093 supplies one less than the indexed prime, A000142 supplies the factorial, A003418 the prefix LCM, and φ is Euler’s totient.",
+      "hypotheses": "Each j is an integer with 1 ≤ j. After the one-based indexing is converted to zero-based indexing, the two let bindings identify p and m.",
+      "reviewer": "site-review-VDUWt1T0WknbAuEmEU-dQqrzOoqLnxZwtsQtto6hIYc",
+      "scope": "The frozen statement covers every prime-minus-one index, including the first. Kline’s OEIS statement is the primary source and the pinned TrureTuring theorem supplies the complete later solution.",
+      "source_statement": "OEIS A025527 revision 82, FORMULA, Kline’s dated June 3, 2017 entry, gives the identity after substitution by A006093."
+    },
+    "dependencies": "The target imports Mathlib for prime enumeration, factorial, prefix LCM, Euler’s totient and rational arithmetic. The separate candidate solution uses the pinned upstream result.",
+    "domains": "The quantified index is in ℤ and the resulting prime, its predecessor, the factorial, the LCM and the totient values are in ℕ. The displayed quotients are in ℚ.",
+    "nonvacuity": "The hypothesis is met by every positive integer j and the prefix LCM of 1 through m is positive. Its Euler totient is also positive, so both denominators are nonzero.",
+    "preparer": "site-publication-9e9e632ee2f34af70f3d03420e6f5b71f1a96c6a",
+    "reviewer": "site-review-VDUWt1T0WknbAuEmEU-dQqrzOoqLnxZwtsQtto6hIYc",
+    "source_sha256": "611519572a71678d807a5fec73f734465ce538e34ec8f4252f185765a216d4cb",
+    "target_digest": "2e18bf9f95a27eb5bdf65962b67556fbc30dc34a4e9ae6da18a96e58cbd1283d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fred Daniel Kline"
+    ],
+    "locator": "A025527, revision #82 (September 22, 2025), FORMULA, Kline’s entry dated June 3, 2017. NAME and OFFSET give the sequence and its starting index.",
+    "path": "README.md",
+    "prior_credit": "Fred Daniel Kline posed the conjecture in OEIS A025527 on June 3, 2017. TrureTuring proves it for every positive integer prime index in D5.S3.Factorization.KlineFactorialLcmTotient.result at the cited revision.",
+    "revision": "9e9e632ee2f34af70f3d03420e6f5b71f1a96c6a",
+    "sha256": "611519572a71678d807a5fec73f734465ce538e34ec8f4252f185765a216d4cb"
+  },
+  "source_digest": "611519572a71678d807a5fec73f734465ce538e34ec8f4252f185765a216d4cb",
+  "sources": {
+    "README.md": {
+      "sha256": "611519572a71678d807a5fec73f734465ce538e34ec8f4252f185765a216d4cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ j : ℤ, 1 ≤ j →\n    let p := Nat.nth Nat.Prime (j.toNat - 1)\n    let m := p - 1\n    (m.factorial : ℚ) / (Nat.lcmUpto m : ℚ) =\n      (Nat.totient m.factorial : ℚ) / (Nat.totient (Nat.lcmUpto m) : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "2e18bf9f95a27eb5bdf65962b67556fbc30dc34a4e9ae6da18a96e58cbd1283d"
+  },
+  "target_id": "proposition"
+}
