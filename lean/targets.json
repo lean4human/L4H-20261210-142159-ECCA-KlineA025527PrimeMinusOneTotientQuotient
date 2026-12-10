@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142159-ECCA-KlineA025527PrimeMinusOneTotientQuotient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $m\\ge 1$, write $L(m)=\\operatorname{lcm}(1,2,\\ldots,m)$ and define $a(m)=m!/L(m)$. Let $\\varphi$ be Euler’s totient function. Kline conjectured that for every integer $j\\ge 1$, if $p_j$ is the $j$th prime and $m=p_j-1$, then\n\n$$a(m)=\\frac{\\varphi(m!)}{\\varphi(L(m))}.$$",
+          "title": "Kline’s OEIS A025527 conjecture on totient quotients at prime-minus-one indices",
+          "value": "At these indices the ratio of the factorial to the least common multiple equals the ratio of the sizes of their reduced residue systems."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge 1$，令 $L(m)=\\operatorname{lcm}(1,2,\\ldots,m)$，并定义 $a(m)=m!/L(m)$。设 $\\varphi$ 为欧拉函数。Kline 猜想，对每个整数 $j\\ge 1$，若 $p_j$ 为第 $j$ 个素数且 $m=p_j-1$，则\n\n$$a(m)=\\frac{\\varphi(m!)}{\\varphi(L(m))}.$$",
+          "title": "Kline 的 OEIS A025527 猜想（素数减一指标上的欧拉函数商）",
+          "value": "在这些指标上，阶乘与最小公倍数之比等于两者的既约剩余系大小之比。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fred Daniel Kline"
+        ],
+        "locator": "A025527, revision #82 (September 22, 2025), FORMULA, Kline’s entry dated June 3, 2017. NAME and OFFSET give the sequence and its starting index.",
+        "path": "README.md",
+        "prior_credit": "Fred Daniel Kline posed the conjecture in OEIS A025527 on June 3, 2017. TrureTuring proves it for every positive integer prime index in D5.S3.Factorization.KlineFactorialLcmTotient.result at the cited revision.",
+        "revision": "9e9e632ee2f34af70f3d03420e6f5b71f1a96c6a",
+        "sha256": "611519572a71678d807a5fec73f734465ce538e34ec8f4252f185765a216d4cb"
+      },
+      "state": "preparing",
+      "target_digest": "2e18bf9f95a27eb5bdf65962b67556fbc30dc34a4e9ae6da18a96e58cbd1283d"
+    }
+  }
 }
